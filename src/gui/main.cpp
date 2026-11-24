@@ -1,4 +1,5 @@
 #include "models/VisualizationModel.h"
+#include "models/InfoPanelModel.h"
 #include <QGuiApplication>
 #include <QQmlApplicationEngine>
 #include <QQmlContext>
@@ -14,6 +15,9 @@ int main(int argc, char *argv[]) {
     app.setOrganizationDomain("algorithviz.example.com");
 
     QQmlApplicationEngine engine;
+
+    // Initialize singleton models
+    InfoPanelModel::Init(&engine);
 
     // Register C++ types
     qmlRegisterType<VisualizationModel>("AlgoViz", 1, 0, "VisualizationModel");

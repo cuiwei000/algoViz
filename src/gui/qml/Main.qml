@@ -52,10 +52,10 @@ Window {
                 cursorShape: Qt.SplitHCursor
                 onPositionChanged: function(mouse) {
                     let pos = mouse.x + parent.x
-                    if (pos < mainContainer.width * 0.1)
-                        pos = mainContainer.width * 0.1
-                    if (pos > mainContainer.width * 0.9)
-                        pos = mainContainer.width * 0.9
+                    if (pos < mainContainer.width * appTheme.sidebarMinRatio)
+                        pos = mainContainer.width * appTheme.sidebarMinRatio
+                    if (pos > mainContainer.width * appTheme.sidebarMaxRatio)
+                        pos = mainContainer.width * appTheme.sidebarMaxRatio
                     leftSidebar.width = pos;
                 }
             }

@@ -36,15 +36,19 @@ qt_add_executable(AlgoViz
     MANUAL_FINALIZATION
     src/gui/main.cpp    
     src/algorithms/SearchAlgorithm.cpp
-    src/algorithms/BreadthFirstSearch.cpp
-    src/algorithms/DepthFirstSearch.cpp
-    src/algorithms/DepthLimitedSearch.cpp
-    src/algorithms/IterativeDeepeningDFS.cpp
-    src/algorithms/UniformCostSearch.cpp
-    src/algorithms/GreedyBestFirstSearch.cpp
-    src/algorithms/AStarSearch.cpp
-    src/algorithms/WeightedAStarSearch.cpp
-    src/algorithms/IterativeDeepeningAStar.cpp
+    src/algorithms/classicSearch/BreadthFirstSearch.cpp
+    src/algorithms/classicSearch/DepthFirstSearch.cpp
+    src/algorithms/classicSearch/DepthLimitedSearch.cpp
+    src/algorithms/classicSearch/IterativeDeepeningDFS.cpp
+    src/algorithms/classicSearch/UniformCostSearch.cpp
+    src/algorithms/classicSearch/GreedyBestFirstSearch.cpp
+    src/algorithms/classicSearch/AStarSearch.cpp
+    src/algorithms/classicSearch/WeightedAStarSearch.cpp
+    src/algorithms/classicSearch/IterativeDeepeningAStar.cpp
+    src/algorithms/advancedplanning/HillClimbingSearch.cpp
+    src/algorithms/advancedplanning/SimulatedAnnealingSearch.cpp
+    src/algorithms/advancedplanning/LocalBeamSearch.cpp
+    src/algorithms/advancedplanning/GeneticAlgorithm.cpp
 )
 
 qt_add_qml_module(AlgoViz

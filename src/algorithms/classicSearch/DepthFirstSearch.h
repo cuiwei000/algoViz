@@ -1,16 +1,16 @@
 #pragma once
-#include "SearchAlgorithm.h"
-#include <queue>
+#include "algorithms/SearchAlgorithm.h"
+#include <stack>
 #include <memory>
 
 namespace searching {
 
-class BreadthFirstSearch : public SearchAlgorithm {
+class DepthFirstSearch : public SearchAlgorithm {
 public:
     SearchResult search(const SearchProblem& problem) override;
 
 private:
-    std::queue<std::shared_ptr<SearchNode>> myFrontier;
+    std::stack<std::shared_ptr<SearchNode>> myFrontier;
 };
 
 } // namespace searching

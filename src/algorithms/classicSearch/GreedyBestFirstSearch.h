@@ -1,10 +1,10 @@
 #pragma once
-#include "SearchAlgorithm.h"
+#include "algorithms/SearchAlgorithm.h"
 #include <memory>
 
 namespace searching {
 
-class AStarSearch : public SearchAlgorithm {
+class GreedyBestFirstSearch : public SearchAlgorithm {
 public:
     SearchResult search(const SearchProblem& problem) override;
 
@@ -14,9 +14,8 @@ private:
         NodeComparator(const SearchProblem* p) : problem(p) {}
         bool operator()(const std::shared_ptr<SearchNode>& a,
                         const std::shared_ptr<SearchNode>& b) const {
-            double fScoreA = a->pathCost + problem->heuristic(*a->state);
-            double fScoreB = b->pathCost + problem->heuristic(*b->state);
-            return fScoreA > fScoreB;
+            return problem->heuristic(*a->state) >
+                   problem->heuristic(*b->state);
         }
     };
 };

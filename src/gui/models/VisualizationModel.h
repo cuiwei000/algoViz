@@ -1,7 +1,7 @@
 #pragma once
 
 #include "InfoPanelModel.h"
-#include "../algorithms/SearchAlgorithm.h"
+#include "algorithms/SearchAlgorithm.h"
 #include <QObject>
 #include <QString>
 #include <QVariantList>
@@ -12,7 +12,9 @@
 
 namespace searching {
 class RomaniaProblem;
+class NQueensProblem;
 class SearchAlgorithm;
+class SearchProblem;
 class State;
 struct SearchResult;
 }
@@ -27,7 +29,7 @@ class VisualizationModel : public QObject {
     InfoPanelModel* myInfoPanelModel;
 
     // Problem and Algorithm
-    std::unique_ptr<searching::RomaniaProblem> myProblem;
+    std::unique_ptr<searching::SearchProblem> myProblem;
     std::unique_ptr<searching::SearchAlgorithm> myAlgorithm;
     searching::SearchResult myResult;
     
@@ -44,7 +46,13 @@ class VisualizationModel : public QObject {
     QTimer* myTimer;
     QString myLastAlgorithmName;
     QString myCurrentAlgorithm;
+    QString myAlgorithmCategory;
+    QString myProblemType;
     QVariantList myAlgorithms;
+    QVariantList myClassicAlgorithms;
+    QVariantList myAdvancedAlgorithms;
+    QVariantList myQueens;
+    int myBoardSize;
 
 public:
     explicit VisualizationModel(QObject* parent = nullptr);
@@ -62,7 +70,13 @@ public:
     Q_PROPERTY(QString startNode READ startNode WRITE setStartNode NOTIFY startNodeChanged)
     Q_PROPERTY(QString goalNode READ goalNode WRITE setGoalNode NOTIFY goalNodeChanged)
     Q_PROPERTY(QString currentAlgorithm READ currentAlgorithm WRITE setCurrentAlgorithm NOTIFY currentAlgorithmChanged)
-    Q_PROPERTY(QVariantList algorithms READ algorithms CONSTANT)
+    Q_PROPERTY(QString algorithmCategory READ algorithmCategory WRITE setAlgorithmCategory NOTIFY algorithmCategoryChanged)
+    Q_PROPERTY(QString problemType READ problemType NOTIFY problemTypeChanged)
+    Q_PROPERTY(QVariantList algorithms READ algorithms NOTIFY algorithmsChanged)
+    Q_PROPERTY(QVariantList classicAlgorithms READ classicAlgorithms NOTIFY algorithmsChanged)
+    Q_PROPERTY(QVariantList advancedAlgorithms READ advancedAlgorithms NOTIFY algorithmsChanged)
+    Q_PROPERTY(QVariantList queens READ queens NOTIFY queensChanged)
+    Q_PROPERTY(int boardSize READ boardSize NOTIFY boardSizeChanged)
     Q_PROPERTY(InfoPanelModel* infoPanelModel READ infoPanelModel CONSTANT)
 
     InfoPanelModel* infoPanelModel() const;
@@ -82,7 +96,14 @@ public:
     void setGoalNode(const QString& node);
     QString currentAlgorithm() const;
     void setCurrentAlgorithm(const QString& name);
+    QString algorithmCategory() const;
+    void setAlgorithmCategory(const QString& category);
+    QString problemType() const;
     QVariantList algorithms() const;
+    QVariantList classicAlgorithms() const;
+    QVariantList advancedAlgorithms() const;
+    QVariantList queens() const;
+    int boardSize() const;
 
     Q_INVOKABLE void startAlgorithm(const QString& algorithmName);
     Q_INVOKABLE void pause();
@@ -107,9 +128,12 @@ signals:
     void startNodeChanged();
     void goalNodeChanged();
     void currentAlgorithmChanged();
+    void algorithmCategoryChanged();
+    void problemTypeChanged();
+    void algorithmsChanged();
+    void queensChanged();
+    void boardSizeChanged();
 
 private slots:
     void onTimerTimeout();
 };
-
-#endif // VISUALIZATIONMODEL_H

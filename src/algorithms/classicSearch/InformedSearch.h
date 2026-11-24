@@ -1,6 +1,6 @@
 #pragma once
 
-#include "SearchAlgorithm.h"
+#include "algorithms/SearchAlgorithm.h"
 #include "GreedyBestFirstSearch.h"
 #include "AStarSearch.h"
 #include "WeightedAStarSearch.h"

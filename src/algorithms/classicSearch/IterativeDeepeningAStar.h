@@ -1,5 +1,5 @@
 #pragma once
-#include "SearchAlgorithm.h"
+#include "algorithms/SearchAlgorithm.h"
 #include <vector>
 #include <memory>
 #include <limits>

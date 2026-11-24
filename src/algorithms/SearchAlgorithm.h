@@ -26,6 +26,7 @@ class SearchProblem {
 public:
     virtual ~SearchProblem() = default;
     virtual std::shared_ptr<State> getInitialState() const = 0;
+    virtual std::shared_ptr<State> getRandomState() const { return getInitialState(); }
     virtual bool isGoal(const State& state) const = 0;
     virtual std::vector<Action> getActions(const State& state) const = 0;
     virtual std::shared_ptr<State> getResult(const State& state, const Action& action) const = 0;

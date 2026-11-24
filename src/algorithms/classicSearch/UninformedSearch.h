@@ -1,6 +1,6 @@
 #pragma once
 
-#include "SearchAlgorithm.h"
+#include "algorithms/SearchAlgorithm.h"
 #include "BreadthFirstSearch.h"
 #include "DepthFirstSearch.h"
 #include "DepthLimitedSearch.h"

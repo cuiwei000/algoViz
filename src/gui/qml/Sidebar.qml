@@ -46,6 +46,38 @@ Rectangle {
                 anchors.fill: parent
                 spacing: theme.spacingSm
 
+                Label {
+                    text: "Algorithm Type"
+                    color: theme.textOnDark
+                    font.bold: true
+                }
+
+                ComboBox {
+                    id: categoryCombo
+                    Layout.fillWidth: true
+                    implicitHeight: 25
+                    textRole: "label"
+                    model: ListModel {
+                        ListElement { label: "Classic Search"; value: "classicSearch" }
+                        ListElement { label: "Advanced Planning"; value: "advancedplanning" }
+                    }
+                    background: Rectangle {
+                        color: theme.surfaceBackground
+                        radius: theme.cornerRadiusSm
+                    }
+                    onActivated: visualizationModel.algorithmCategory = model.get(currentIndex).value
+                    Component.onCompleted: {
+                        if (visualizationModel && visualizationModel.algorithmCategory)
+                            currentIndex = visualizationModel.algorithmCategory === "advancedplanning" ? 1 : 0
+                    }
+                    Connections {
+                        target: visualizationModel
+                        function onAlgorithmCategoryChanged() {
+                            categoryCombo.currentIndex = visualizationModel.algorithmCategory === "advancedplanning" ? 1 : 0
+                        }
+                    }
+                }
+
                 ComboBox {
                     id: algorithmCombo
                     Layout.fillWidth: true
@@ -65,6 +97,9 @@ Rectangle {
                         function onCurrentAlgorithmChanged() {
                             algorithmCombo.currentIndex = algorithmCombo.find(visualizationModel.currentAlgorithm)
                         }
+                        function onAlgorithmsChanged() {
+                            algorithmCombo.currentIndex = algorithmCombo.find(visualizationModel.currentAlgorithm)
+                        }
                     }
                 }
 
@@ -81,6 +116,7 @@ Rectangle {
                     color: theme.textOnDark
                     font.bold: true
                     Layout.topMargin: theme.spacingMd
+                    visible: visualizationModel && visualizationModel.problemType === "Romania"
                 }
                 
                 ComboBox {
@@ -90,6 +126,7 @@ Rectangle {
                            ? visualizationModel.cities.map(function(c) { return c.name })
                            : []
                     currentIndex: 0
+                    visible: visualizationModel && visualizationModel.problemType === "Romania"
                     background: Rectangle {
                         color: theme.surfaceBackground
                         radius: theme.cornerRadiusSm
@@ -111,6 +148,7 @@ Rectangle {
                     text: "Goal City"
                     color: theme.textOnDark
                     font.bold: true
+                    visible: visualizationModel && visualizationModel.problemType === "Romania"
                 }
                 
                 ComboBox {
@@ -120,6 +158,7 @@ Rectangle {
                            ? visualizationModel.cities.map(function(c) { return c.name })
                            : []
                     currentIndex: 1
+                    visible: visualizationModel && visualizationModel.problemType === "Romania"
                     background: Rectangle {
                         color: theme.surfaceBackground
                         radius: theme.cornerRadiusSm
@@ -129,12 +168,7 @@ Rectangle {
                         if (visualizationModel)
                             currentIndex = find(visualizationModel.goalNode)
                     }
-                    Connections {
-                        target: visualizationModel
-                        function onGoalNodeChanged() {
-                             parent.currentIndex = parent.find(visualizationModel.goalNode)
-                        }
-                    }
+
                 }
             }
         }

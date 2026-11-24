@@ -46,6 +46,7 @@ Rectangle {
                 height: theme.mapContainerHeight
                 anchors.centerIn: parent
                 scale: Math.min(parent.width / theme.mapScaleRefWidth, parent.height / theme.mapScaleRefHeight)
+                visible: visualizationModel && visualizationModel.problemType === "Romania"
                 
                 // Coordinate transformation: 
                 // Map range: X[-40, 170], Y[-20, 120] -> width ~210, height ~140
@@ -138,6 +139,42 @@ Rectangle {
                             style: Text.Outline
                             styleColor: theme.surfaceBackground
                         }
+                    }
+                }
+            }
+
+            Item {
+                id: boardContainer
+                anchors.centerIn: parent
+                visible: visualizationModel && visualizationModel.problemType === "NQueens"
+                property int boardSize: visualizationModel && visualizationModel.boardSize ? visualizationModel.boardSize : 8
+                property real boardPixels: Math.min(parent.width, parent.height) * 0.8
+                width: boardPixels
+                height: boardPixels
+                property real cellSize: boardPixels / boardSize
+
+                Repeater {
+                    model: boardContainer.boardSize * boardContainer.boardSize
+                    Rectangle {
+                        width: boardContainer.cellSize
+                        height: boardContainer.cellSize
+                        x: (index % boardContainer.boardSize) * boardContainer.cellSize
+                        y: Math.floor(index / boardContainer.boardSize) * boardContainer.cellSize
+                        color: ((Math.floor(index / boardContainer.boardSize) + (index % boardContainer.boardSize)) % 2 === 0)
+                               ? theme.surfaceBackground
+                               : theme.chromeBackground
+                    }
+                }
+
+                Repeater {
+                    model: visualizationModel ? visualizationModel.queens : []
+                    Rectangle {
+                        width: boardContainer.cellSize * 0.6
+                        height: boardContainer.cellSize * 0.6
+                        radius: width / 2
+                        x: modelData.col * boardContainer.cellSize + (boardContainer.cellSize - width) / 2
+                        y: modelData.row * boardContainer.cellSize + (boardContainer.cellSize - height) / 2
+                        color: theme.highlightCurrent
                     }
                 }
             }
